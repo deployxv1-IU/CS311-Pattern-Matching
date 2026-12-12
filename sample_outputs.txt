@@ -1,0 +1,75 @@
+=== Demo ===
+CS311 - Pattern Matching: Naive vs KMP
+1. Run built-in examples
+2. Enter your own text and pattern
+Choose 1 or 2: 
+Text: ABABAC
+Pattern: ABAC
+Exact LPS: [0, 0, 1, 0]
+Pattern previous distances: [0, 0, 2, 0]
+
+Exact matching
+naive_exact             matches=[2], time=0.000003 s
+kmp_exact               matches=[2], time=0.000005 s
+Same results: True
+
+Parameterized matching
+naive_parameterized     matches=[2], time=0.000005 s
+kmp_parameterized       matches=[2], time=0.000009 s
+Same results: True
+
+Text: XYXY
+Pattern: ABAB
+Exact LPS: [0, 0, 1, 2]
+Pattern previous distances: [0, 0, 2, 2]
+
+Exact matching
+naive_exact             matches=[], time=0.000001 s
+kmp_exact               matches=[], time=0.000002 s
+Same results: True
+
+Parameterized matching
+naive_parameterized     matches=[0], time=0.000002 s
+kmp_parameterized       matches=[0], time=0.000004 s
+Same results: True
+
+Text: AAAAA
+Pattern: AAA
+Exact LPS: [0, 1, 2]
+Pattern previous distances: [0, 1, 1]
+
+Exact matching
+naive_exact             matches=[0, 1, 2], time=0.000001 s
+kmp_exact               matches=[0, 1, 2], time=0.000002 s
+Same results: True
+
+Parameterized matching
+naive_parameterized     matches=[0, 1, 2], time=0.000002 s
+kmp_parameterized       matches=[0, 1, 2], time=0.000003 s
+Same results: True
+
+=== Benchmark ===
+Mean end-to-end times (ms), 5 trials per scenario
+Ratio = Naive / KMP; >1 means KMP is faster
+Scenario                            Naive        KMP     Ratio
+Random exact (k=2)                  2.324      1.881      1.24
+Random parameterized (k=2)          6.914      5.464      1.27
+Random exact (k=26)                 1.346      1.282      1.05
+Random parameterized (k=26)        10.036      6.383      1.57
+Structured exact                   56.270      2.370     23.74
+Timings vary by implementation, Python version, hardware and workload.
+
+=== Tests ===
+test_edge_cases (test_algorithms.TestMatching.test_edge_cases) ... ok
+test_exhaustive_small_binary_strings (test_algorithms.TestMatching.test_exhaustive_small_binary_strings) ... ok
+test_multiple_matches (test_algorithms.TestMatching.test_multiple_matches) ... ok
+test_overlaps (test_algorithms.TestMatching.test_overlaps) ... ok
+test_presentation_example (test_algorithms.TestMatching.test_presentation_example) ... ok
+test_random_cross_check (test_algorithms.TestMatching.test_random_cross_check) ... ok
+test_renaming (test_algorithms.TestMatching.test_renaming) ... ok
+test_window_boundary (test_algorithms.TestMatching.test_window_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.043s
+
+OK
